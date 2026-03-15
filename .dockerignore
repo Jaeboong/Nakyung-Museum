@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.worktrees
+.sisyphus
+docs
+*.md
+.env
+.env.local
+.env.production
+docker-compose*.yml
+nginx/
+npm-debug.log*

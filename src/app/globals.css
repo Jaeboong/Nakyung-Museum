@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4efe7;
+  --foreground: #1c1917;
+  --public-bg: #0a0a0a;
+  --public-bg-deep: #050505;
+  --public-bg-soft: #141414;
+  --public-surface: rgba(18, 18, 18, 0.76);
+  --public-surface-strong: rgba(27, 27, 27, 0.92);
+  --public-text: #e8e4df;
+  --public-muted-strong: #bab2a9;
+  --public-muted: #90867d;
+  --public-subtle: #6b6b6b;
+  --public-border: rgba(232, 228, 223, 0.12);
+  --public-border-strong: rgba(232, 228, 223, 0.3);
+  --public-highlight: rgba(255, 255, 255, 0.6);
+  --public-hover: rgba(255, 255, 255, 0.05);
+  --public-hover-strong: rgba(255, 255, 255, 0.12);
+  --public-spotlight: rgba(255, 255, 255, 0.12);
+  --public-warm-glow: rgba(186, 162, 125, 0.18);
+  --public-grid: rgba(255, 255, 255, 0.04);
+  --public-noise-line: rgba(255, 255, 255, 0.02);
+  --public-panel-top: rgba(24, 24, 24, 0.92);
+  --public-panel-bottom: rgba(14, 14, 14, 0.82);
+  --public-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  --public-tracking-label: 0.32em;
+  --public-tracking-index: 0.28em;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 48%),
+    linear-gradient(180deg, #f8f4ed 0%, var(--background) 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.public-shell-theme {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 10%, var(--public-spotlight), transparent 26%),
+    radial-gradient(circle at 78% 18%, var(--public-warm-glow), transparent 28%),
+    linear-gradient(180deg, var(--public-bg-deep) 0%, var(--public-bg) 34%, var(--public-bg-soft) 100%);
+}
+
+.public-shell-theme::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, var(--public-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--public-grid) 1px, transparent 1px);
+  background-size: 7rem 7rem;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 85%);
+  opacity: 0.22;
+}
+
+.public-noise {
+  background-image:
+    linear-gradient(115deg, var(--public-hover) 0%, transparent 28%),
+    linear-gradient(295deg, var(--public-noise-line) 0%, transparent 30%),
+    repeating-linear-gradient(
+      0deg,
+      var(--public-noise-line),
+      var(--public-noise-line) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.public-kicker {
+  color: var(--public-muted);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: var(--public-tracking-label);
+  text-transform: uppercase;
+}
+
+.public-index {
+  color: var(--public-subtle);
+  font-family: var(--font-public-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: var(--public-tracking-index);
+  text-transform: uppercase;
+}
+
+.public-display-title {
+  font-family: var(--font-public-display), serif;
+  font-size: clamp(4.4rem, 15vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.public-body-copy {
+  color: var(--public-muted-strong);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.public-panel {
+  background: linear-gradient(180deg, var(--public-panel-top) 0%, var(--public-panel-bottom) 100%);
+  border: 1px solid var(--public-border);
+  box-shadow: var(--public-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.public-link {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.public-link:hover {
+  transform: translateY(-2px);
+}
+
+.public-link:focus-visible {
+  outline: 2px solid var(--public-text);
+  outline-offset: 4px;
+}
+
+.public-link-primary {
+  background: var(--public-text);
+  color: var(--public-bg);
+}
+
+.public-link-secondary {
+  background: transparent;
+  border: 1px solid var(--public-border);
+  color: var(--public-text);
+}
+
+.public-link-secondary:hover {
+  border-color: var(--public-border-strong);
+}
+
+.public-preloader-copy {
+  animation: public-preloader-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes public-preloader-pulse {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 767px) {
+  .public-shell-theme::before {
+    background-size: 4.5rem 4.5rem;
+    opacity: 0.14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-cursor,
+  .public-link,
+  .public-preloader-copy {
+    animation: none;
+    transition: none;
+  }
+}

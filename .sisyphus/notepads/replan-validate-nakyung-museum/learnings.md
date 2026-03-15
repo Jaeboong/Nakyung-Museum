@@ -1,0 +1,22 @@
+
+- Repository truth supersedes the stale handoff: admin foundation through original Task 8 is already present.
+- Current local verification baseline is green: `npm test`, `npm run lint`, and `npm run build` passed during replanning.
+- Existing service layer should power remaining public pages: `ProjectService`, `ArtworkService`, `ArtistService`.
+- Current public entry is still the placeholder `src/app/page.tsx`; there is no `(public)` route group yet.
+- Runtime readiness now closes end-to-end in this workspace with `docker compose -f docker-compose.dev.yml up -d`, `npx drizzle-kit push`, and `npm run seed:admin` all succeeding.
+- An explicit local `tsx` dev dependency plus a named package script is safer than relying on undeclared `npx tsx` availability.
+- There is still no `src/app/(public)/` route group; the current public surface is only `src/app/page.tsx` plus the shared root layout and globals.
+- Admin pages and DTOs provide reusable visual/data patterns, but their beige/zinc styling must not leak into the public museum shell.
+- Home route tests can stay lightweight in the existing  node environment by server-rendering the async page and asserting deterministic selectors/text, with  set in-test because TSX modules are evaluated without a browser JSX runtime helper.
+- Home route tests can stay lightweight in the existing vitest node environment by server-rendering the async page and asserting deterministic selectors/text, with globalThis.React assigned in-test because TSX modules are evaluated without a browser JSX runtime helper.
+- Exhibition index can stay deterministic for later motion/WebGL by assigning an index-based `data-layout` rhythm (`media-start` / `media-end`) directly on each project card while keeping tests lightweight through server-rendered markup assertions.
+- Project detail route tests can stay in the existing Vitest node environment by mocking `next/navigation` `notFound()`, passing `params` as a promise, and server-rendering the async page markup for selector/order assertions.
+- For `/exhibition/[slug]`, keep both the artwork sequence and previous/next handoff aligned with service-layer order: use `ArtworkService.listArtworksByProject(project.id)` as returned, and derive adjacent rooms from the published-only `ProjectService.listProjects(true)` sequence without client-side resorting.
+- The `/about` route can stay lightweight in the existing Vitest node environment by server-rendering the async page, mocking `ArtistService.getProfile()`, and asserting the stable hero/bio/contact selectors for both full and partial profile DTOs.
+- Public artist contacts can be normalized safely at the presentation layer without duplicating admin validation: keep `ArtistService.getProfile()` as the single data source, turn email values into `mailto:` links, and expand simple Instagram/Behance handles into absolute URLs only when present.
+- Task 7 motion can stay shared and deterministic by reusing the existing public `data-testid` selectors as GSAP attachment points from one hook instead of wiring per-page animation code.
+- Reduced-motion safety is cleaner when the client layer waits for `matchMedia()` before initializing Lenis and GSAP, defaulting to readable static content until preferences are known.
+- Task 8 can stay progressive and server-first by keeping WebGL inside tiny client overlays: the hero backdrop and preview-card hover layer mount as client islands while the page/content markup remains server-rendered and readable when enhancement is off.
+- In this Next.js setup, existing `raw-loader` support is enough for `.glsl/.frag` imports at build time, but TypeScript still needs a local module declaration (`src/types/glsl.d.ts`) for shader-source imports to type-check cleanly.
+- Task 9 can stay repo-safe and local-only by keeping the existing `next dev --hostname 127.0.0.1` default, making `.env.example` spell out `localhost`/`127.0.0.1` verification, and rewriting stale Jenkins/OCI assumptions in the historical design/implementation docs instead of adding new deployment machinery.
+- Secret-safety verification for the optional remote note can stay lightweight here: grepping tracked files for private-key markers returned no matches once the note was narrowed to host metadata only (`jhserver`, `ubuntu`, `168.107.25.12`).

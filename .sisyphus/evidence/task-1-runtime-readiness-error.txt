@@ -1,0 +1,6 @@
+Task 1 runtime readiness error handling evidence
+===============================================
+
+Observed workspace caveats:
+- Docker must be running before compose commands
+- standalone build/dev verification may hit transient .next artifact flake; rerunning discrete commands succeeds

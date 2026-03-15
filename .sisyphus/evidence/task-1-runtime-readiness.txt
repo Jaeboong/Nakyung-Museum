@@ -1,0 +1,8 @@
+Task 1 runtime readiness evidence
+================================
+
+Verified in this workspace:
+- docker compose -f docker-compose.dev.yml up -d succeeded
+- npx drizzle-kit push succeeded against local dev database
+- npm run seed:admin succeeded
+- local verification target remains localhost/127.0.0.1

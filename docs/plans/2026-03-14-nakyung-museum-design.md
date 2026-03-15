@@ -20,10 +20,10 @@
 | 핵심 페이지 | 전시 갤러리 + 작가 소개 + **작가 관리 페이지** |
 | 향후 확장 | AI 도슨트 (RAG + LLM + pgvector) - MVP 아님 |
 | 타겟 관람객 | 복합적 (포트폴리오 + 전시 + 개인 공유) |
-| 배포 | 개인 OCI 서버 (RAM 18GB, 저장장치 150GB), 개인 도메인 |
+| 배포 | 기본은 로컬 검증, 필요 시 단일 호스트 `jhserver` (`168.107.25.12`)만 후속 메모 |
 | 개발 환경 | RTX 2060, 32GB RAM, VS Code + AI 어시스턴트 |
 | 모바일 대응 | 데스크톱 전용 |
-| CI/CD | Jenkins + Docker Compose 기반 이미지 배포 |
+| 런타임 정책 | `localhost`/`127.0.0.1` 기본, 상시 CI/CD 없음 |
 
 ### 기술 스택 (A안 채택)
 
@@ -34,8 +34,8 @@
 - **DB**: PostgreSQL 16 (Docker 컨테이너)
 - **ORM**: Drizzle ORM
 - **인증**: NextAuth.js
-- **배포**: Docker Compose (app + db + nginx)
-- **CI/CD**: Jenkins → Docker Build → Deploy
+- **배포/런타임**: Docker Compose (app + db + nginx) 기반 로컬 검증
+- **원격 메모**: 필요 시 `jhserver` (`ubuntu@168.107.25.12`) 단일 호스트만 수동 후속 대상
 - **스타일링**: 추후 결정
 
 ### 레퍼런스
@@ -412,12 +412,12 @@ interface ArtistProfile {
 | **작가 프로필 수정** | 바이오, 이력, 프로필 사진 변경 |
 | **미리보기** | 공개 페이지에서 어떻게 보이는지 확인 |
 
-### 배포 아키텍처
+### 로컬 우선 런타임 아키텍처
 
 ```
 ┌─────────────────────────────────────────┐
-│              OCI 서버                    │
-│              (RAM 18GB, 150GB)           │
+│          로컬 검증 워크스테이션           │
+│       (기본 브라우저 대상: localhost)      │
 │                                         │
 │  ┌──────────────┐  ┌──────────────┐     │
 │  │   app        │  │   db         │     │
@@ -426,7 +426,7 @@ interface ArtistProfile {
 │  └──────┬───────┘  └──────────────┘     │
 │         │                               │
 │  ┌──────┴───────┐                       │
-│  │   nginx      │ ← SSL (Let's Encrypt) │
+│  │   nginx      │ ← 선택적 로컬/단일 호스트 프록시 │
 │  │   리버스 프록시│                       │
 │  └──────────────┘                       │
 │                                         │
@@ -435,8 +435,9 @@ interface ArtistProfile {
 │  - uploads (작품 이미지 영속화)          │
 └─────────────────────────────────────────┘
 
-CI/CD:
-  Git Push → Jenkins → Docker Build → docker-compose up
+선택적 후속 메모:
+  명시적으로 필요할 때만 `jhserver` (`ubuntu@168.107.25.12`)에 동일 스택을 수동 배치
+  Jenkins/GitHub Actions 같은 상시 CI/CD 파이프라인은 현재 범위에 포함하지 않음
 ```
 
 ### DB 선택 근거 (PostgreSQL)
@@ -447,7 +448,7 @@ CI/CD:
 | 백업 | `pg_dump` + 자동화 용이 |
 | 동시 접속 | 쓰기 잠금 이슈 없음 |
 | AI 도슨트 확장 | `pgvector` 확장으로 RAG 벡터 검색 대비 |
-| CI/CD 친화 | Docker 표준 패턴 |
+| 로컬 검증 친화 | Docker 표준 패턴으로 localhost 중심 검증과 단일 호스트 수동 이전이 모두 가능 |
 
 ### ORM 선택 근거 (Drizzle ORM)
 

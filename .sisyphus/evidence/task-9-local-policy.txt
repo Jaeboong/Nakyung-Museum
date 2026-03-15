@@ -1,0 +1,12 @@
+Local runtime policy verification
+================================
+
+Verified defaults:
+- package.json dev script binds 127.0.0.1
+- .env.example documents localhost/127.0.0.1 as the only local browser target
+- docker-compose.yml keeps NEXTAUTH_URL default at http://localhost
+
+Fresh verification commands:
+- npm test -> PASS (16 files, 64 tests)
+- npm run lint -> PASS
+- npm run build -> PASS

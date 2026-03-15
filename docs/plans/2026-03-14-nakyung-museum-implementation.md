@@ -4,7 +4,7 @@
 
 **Goal:** 예술대학교 졸업생 "나경"의 디지털 아트 뮤지엄 포트폴리오 웹사이트 구축
 
-**Architecture:** Next.js App Router 기반 풀스택 애플리케이션. 공개 갤러리(WebGL 쉐이더 + GSAP 애니메이션)와 관리자 CMS를 분리된 route group으로 구성. PostgreSQL + Drizzle ORM으로 데이터 관리. Docker Compose로 배포.
+**Architecture:** Next.js App Router 기반 풀스택 애플리케이션. 공개 갤러리(WebGL 쉐이더 + GSAP 애니메이션)와 관리자 CMS를 분리된 route group으로 구성. PostgreSQL + Drizzle ORM으로 데이터 관리. Docker Compose 기반 로컬 검증을 기본으로 하고, 필요 시 `jhserver` 단일 호스트에 동일 스택을 수동 배치.
 
 **Tech Stack:** Next.js 15, TypeScript, PostgreSQL 16, Drizzle ORM, NextAuth.js, GSAP, Lenis, WebGL/GLSL, Docker Compose, Nginx
 
@@ -1111,7 +1111,7 @@ git commit -m "feat: GSAP ScrollTrigger 애니메이션 통합 (텍스트 stagge
 
 ---
 
-## Phase 5: 마무리 & 배포
+## Phase 5: 마무리 & 로컬 검증
 
 ### Task 18: 퍼포먼스 최적화
 
@@ -1130,38 +1130,39 @@ git commit -m "perf: 이미지 최적화, 쉐이더 품질 토글, 폰트 최적
 
 ---
 
-### Task 19: Jenkinsfile & CI/CD 설정
+### Task 19: 로컬 전용 런타임 정책 및 선택적 jhserver 메모
 
 **Files:**
-- Create: `Jenkinsfile`
+- Update: `.env.example`
+- Update: repo-safe 런타임 문서/예시
 
 **구현 내용:**
-- Git push → Jenkins 빌드 트리거
-- Docker 이미지 빌드
-- OCI 서버로 배포 (docker-compose up)
-- 헬스체크
+- `localhost` / `127.0.0.1`를 로컬 검증 기본값으로 고정
+- `npm run dev`의 `127.0.0.1` 바인딩을 유지
+- 범용 외부 IP 개발 접근 가이드는 제거
+- 원격 메모가 필요하면 `jhserver` (`ubuntu@168.107.25.12`)만 선택적 후속 대상으로 기록
 
 **커밋:**
 
 ```bash
-git commit -m "ci: Jenkinsfile 및 CI/CD 파이프라인 설정"
+git commit -m "docs(runtime): align local-only policy and optional jhserver notes"
 ```
 
 ---
 
-### Task 20: 최종 통합 테스트 & 배포
+### Task 20: 최종 통합 테스트 & 로컬 릴리스 검증
 
 **구현 내용:**
 - 전체 페이지 동작 확인 (메인, 전시관, 프로젝트 상세, 작가 소개)
 - 관리자 CRUD 동작 확인
 - WebGL 쉐이더 렌더링 확인
 - Docker Compose 로컬 빌드 테스트
-- OCI 서버 배포
+- `npm test`, `npm run lint`, `npm run build` 로컬 검증
 
 **커밋:**
 
 ```bash
-git commit -m "release: v1.0.0 - Nakyung Museum 디지털 아트 뮤지엄 초기 릴리즈"
+git commit -m "release(local): finalize museum verification baseline"
 ```
 
 ---
@@ -1187,8 +1188,8 @@ Task 1 (Next.js 초기화)
                               └→ Task 16 (쉐이더 통합)
                                   └→ Task 17 (GSAP 통합)
                                       └→ Task 18 (최적화)
-                                          └→ Task 19 (CI/CD)
-                                              └→ Task 20 (배포)
+                                          └→ Task 19 (로컬 런타임 정책)
+                                              └→ Task 20 (로컬 릴리스 검증)
 ```
 
 ## 병렬 가능 태스크

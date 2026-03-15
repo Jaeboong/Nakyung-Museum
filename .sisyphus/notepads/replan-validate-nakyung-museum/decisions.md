@@ -1,0 +1,15 @@
+
+- Use the root workspace as the recorded worktree path (`/mnt/c/Project/Naboong`) to respect the user's no-extra-worktree preference while satisfying boulder tracking.
+- Do not reopen or rewrite completed Tasks 1-8 unless a failing verification proves a defect.
+- Do not introduce new public read APIs unless a concrete acceptance criterion requires them; prefer direct server-side service usage.
+- Declare `tsx` in `devDependencies` and expose `npm run seed:admin` as the single repo-owned command for admin seeding.
+- Document the seed command inline in `.env.example` to keep runtime-readiness guidance local to the required environment variables.
+- Implement public pages under a `(public)` route group without changing public URLs, but keep a single shared root layout boundary to avoid unnecessary full reloads between route groups.
+- Follow Next.js App Router guidance for server components: fetch directly from internal services/DAL and use `notFound()` for missing public records instead of introducing redundant internal fetch hops.
+- Treat `localhost`/`127.0.0.1` as the only default local verification target; do not normalize general external-IP dev access in the remaining plan.
+- If remote deployment guidance remains in scope later, narrow it to the single host `jhserver` only and keep it optional rather than pipeline-driven.
+- Mobile support is out of launch scope; verification and acceptance criteria should focus on desktop behavior unless the user explicitly reintroduces mobile requirements.
+- For Task 7, keep motion orchestration inside the shared public layout boundary: `SmoothScroll` owns Lenis setup, `useScrollAnimation()` owns GSAP/ScrollTrigger reveals, and the outer public layout exposes a single `data-motion-root` scope.
+- For Task 8, limit simultaneous WebGL work to the minimum approved surfaces: one ambient hero canvas plus selective home preview-card hover overlays, with no route-level dependency on WebGL for captions, links, or navigation.
+- Gate WebGL with the same public-shell capability rules used for motion: disable entirely for reduced motion, coarse pointers, or failed `webgl/webgl2` detection, and only keep the hero grain layer in a reduced-quality mode on lower-capability desktops.
+- For Task 9, use `.env.example` plus the historical design/implementation docs as the repo-safe runtime-policy surfaces, keep local verification anchored to `localhost`/`127.0.0.1`, and limit any remote note to the single later target `jhserver` (`ubuntu@168.107.25.12`).

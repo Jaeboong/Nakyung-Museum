@@ -1,0 +1,10 @@
+{
+  "active_plan": "/mnt/c/Project/Naboong/.sisyphus/plans/deploy-jhserver.md",
+  "started_at": "2026-03-15T07:56:19.434Z",
+  "session_ids": [
+    "ses_30fad7404ffegl21DsrxrdlEcb"
+  ],
+  "plan_name": "deploy-jhserver",
+  "agent": "atlas",
+  "worktree_path": "/mnt/c/Project/Naboong"
+}

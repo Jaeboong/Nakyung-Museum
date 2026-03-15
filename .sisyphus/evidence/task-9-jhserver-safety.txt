@@ -1,0 +1,13 @@
+Optional jhserver remote note safety check
+=========================================
+
+Allowed retained remote host metadata only:
+- host alias: jhserver
+- host: 168.107.25.12
+- user: ubuntu
+
+Confirmed absent from tracked repo content:
+- private key material
+- SSH key contents
+- general public-IP dev access guidance
+- Jenkins/GitHub Actions active pipeline requirement

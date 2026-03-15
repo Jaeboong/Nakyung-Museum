@@ -27,8 +27,5 @@ Thumbs.db
 # Docker
 db-data/
 
-# Drizzle
-drizzle/meta/
-
 # Debug
 npm-debug.log*

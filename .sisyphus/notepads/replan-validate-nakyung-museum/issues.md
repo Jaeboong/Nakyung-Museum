@@ -1,0 +1,13 @@
+
+- `rg` is not installed in this environment, so repository-wide text search should use `grep` tool and targeted shell commands instead.
+- `.sisyphus/boulder.json` originally lacked `worktree_path`; it has now been normalized to the root workspace path.
+- Before this task's fix, the repo had `scripts/seed-admin.ts` but no declared local runner or package script for it, so the documented seed path was incomplete.
+- Category-based Sisyphus-Junior delegations are currently unreliable: `visual-engineering` produced empty assistant messages, 10-minute supervised timeouts, and one 30s launch failure; `quick` also created a session with only the user prompt and no assistant response.
+
+- 2026-03-14 Task 2 verification: desktop evidence shows the shell and nav content visually present. A previously observed `390x844` mobile overflow no longer blocks plan progress because mobile support was explicitly removed from scope.
+- 2026-03-14 Task 7 verification: motion behavior was browser-checked on `/`, `/exhibition`, and `/about`, but the local environment does not provide `ffmpeg`, so the happy-path evidence is stored as warmed screenshots (`task-7-home.png`, `task-7-exhibition.png`, `task-7-about.png`) rather than the originally named `.mp4` file.
+- 2026-03-14 Task 8 verification: WebGL fallback and home happy-path were visually confirmed, but the warmed `/exhibition` screenshot still exported as blank in headless Chrome even though the DOM showed the expected public content. Treat DOM + fallback evidence as the verification basis for that route in this environment.
+- Fresh verification showed one transient Next build flake (`ENOENT` for `.next/build-manifest.json`) when test/lint/build were chained in a single shell command, but standalone reruns of `npm run build` completed successfully; keep final verification as discrete commands in this workspace.
+- Task 6 verification reproduced the existing intermittent Next build artifact flake once (`Cannot find module './611.js'` from `.next/server/webpack-runtime.js` during page data collection); an immediate standalone `npm run build` rerun succeeded, so discrete reruns remain the practical workspace mitigation.
+- Task 8 browser QA could not be automated from this session because the loaded `playwright` MCP skill reported no callable capabilities, so verification stayed at focused runtime assertions plus `lint`/`build` evidence in this workspace.
+- Task 9 changed only `.md` and `.example` files, and this workspace has no configured LSP servers for those extensions; diagnostics therefore fell back to direct content review plus fresh `npm test`, `npm run lint`, and `npm run build` evidence.
